@@ -59,7 +59,7 @@ async function tai() {
 async function loadX(p) { const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await (await fetch(p)).arrayBuffer()); return wb; }
 async function saveX(wb, n) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()])); a.download = n; a.click(); }
 async function xuatBB() {
-  const wb = await loadX('templates/BBXLM_S2.xlsx'), ws = wb.worksheets[0], d = new Date($('ngay').value);
+  const wb = await loadX('BBXLM_S2.xlsx'), ws = wb.worksheets[0], d = new Date($('ngay').value);
   ws.getCell('C4').value = $('chuanbi').value; ws.getCell('C5').value = $('thuchien').value; ws.getCell('C6').value = d;
   [['A', 'a1'], ['C', 'a2'], ['E', 'a3']].forEach(([c, id]) => ws.getCell(c + '23').value = $(id).valueAsNumber);
   ws.getCell('G23').value = +$('nI2').textContent.split('= ')[1];
@@ -74,7 +74,7 @@ async function xuatBB() {
 }
 async function xuatBC() {
   if (rows.length > 10) return alert('Form BCTN hiện chứa tối đa 10 dòng (Blank, CCS và 8 mẫu).');
-  const wb = await loadX('templates/BCTN_S2.xlsx'), ws = wb.getWorksheet('BCTN'), d = new Date($('ngay').value);
+  const wb = await loadX('BCTN_S2.xlsx'), ws = wb.getWorksheet('BCTN'), d = new Date($('ngay').value);
   ws.getCell('D6').value = d; ws.getCell('A8').value = $('thuchien').value;
   const codes = [...new Set(rows.filter(r => r.loai === 'mau').map(r => r.base.slice(0, 8)))];
   ['A3', 'B3', 'C3', 'B4'].forEach((c, i) => ws.getCell(c).value = codes[i] || null);
