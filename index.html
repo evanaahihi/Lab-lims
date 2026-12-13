@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab LIMS - S2-</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<style>body{font:14px Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}header{background:#0b5394;color:#fff;padding:10px 16px;display:flex;justify-content:space-between}
+main{padding:16px;max-width:1100px;margin:auto}section{background:#fff;border:1px solid #d5dbe1;border-radius:6px;padding:12px;margin-bottom:12px}
+h3{margin:0 0 8px;font-size:15px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3da;padding:3px 5px;text-align:left}
+input,select{padding:4px;border:1px solid #bbb;border-radius:4px;max-width:100%}td input{width:70px}button{background:#0b5394;color:#fff;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;margin:2px}
+.ok{color:#0a7d2c;font-weight:bold}.no{color:#c00;font-weight:bold}.grid{display:flex;gap:10px;flex-wrap:wrap}#login{text-align:center;padding:60px}</style></head><body>
+<header><b>PTN - Biên bản xử lý mẫu / Báo cáo thử nghiệm S2-</b></header>
+<main id="app">
+<section><h3>1. Thông tin</h3><div class="grid">
+<label>Ngày thử nghiệm <input type="date" id="ngay"></label><label>Người chuẩn bị mẫu <input id="chuanbi"></label>
+<label>Người thực hiện <input id="thuchien"></label><label>Nền mẫu <select id="nen"><option value="nt">Nước thải</option><option value="nn">Nước ngầm</option></select></label></div></section>
+<section><h3>2. Mẫu cần làm S2- (từ Google Sheet)</h3><table id="smp"></table><button onclick="build()">Tạo bảng BBXLM</button></section>
+<section><h3>3. Chuẩn độ</h3><div class="grid"><span>Xác định I2:</span>
+<label>V I2 <input id="a1" type="number" value="5"></label><label>V Na2S2O3 <input id="a2" type="number" value="5"></label><label>N Na2S2O3 <input id="a3" type="number" value="0.025"></label><b id="nI2"></b></div>
+<div class="grid" style="margin-top:6px"><span>Xác định S2- làm việc:</span><label>V I2 <input id="b1" type="number" value="10"></label><label>V S2- <input id="b2" type="number" value="20"></label><label>V Na2S2O3 0,025N <input id="b3" type="number" value="9.95"></label><b id="cS"></b></div></section>
+<section><h3>4. Biên bản xử lý mẫu</h3><div id="bb"></div></section>
+<section><h3>5. Báo cáo thử nghiệm (tự tính)</h3><div id="bc"></div></section>
+<section><button onclick="luu()">Lưu lên Google Sheet</button><button onclick="tai()">Tải lại theo ngày</button><button onclick="xuatBB()">Xuất BBXLM (.xlsx)</button><button onclick="xuatBC()">Xuất BCTN (.xlsx)</button></section>
+</main><script src="js/config.js"></script><script src="js/app.js"></script></body></html>
